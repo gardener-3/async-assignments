@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36408.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "web-scraper", "web-scraper\web-scraper.csproj", "{C9D40BB5-168C-43FB-97C5-BDC0019FE2CE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "async-file-processor", "async-file-processor\async-file-processor.csproj", "{ED7CF485-E97E-4986-8142-AF47657105FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{C9D40BB5-168C-43FB-97C5-BDC0019FE2CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C9D40BB5-168C-43FB-97C5-BDC0019FE2CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C9D40BB5-168C-43FB-97C5-BDC0019FE2CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED7CF485-E97E-4986-8142-AF47657105FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED7CF485-E97E-4986-8142-AF47657105FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED7CF485-E97E-4986-8142-AF47657105FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED7CF485-E97E-4986-8142-AF47657105FD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
