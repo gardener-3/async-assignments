@@ -23,19 +23,14 @@ namespace async_file_processor
 {
     internal class FileProcessor
     {
-        
-        public static async Task<ConcurrentDictionary<string, int>> GetWordCount(string directoryPath)
+        private static Regex WordSplitRegex = new(@"\W+", RegexOptions.Compiled);
+        public static async Task<IEnumerable<KeyValuePair<string, int>>> GetWordCount(string directoryPath, bool selectTop10=false)
         {
             var wordCount = new ConcurrentDictionary<string, int>();
             var files = Directory.EnumerateFiles(directoryPath).ToList();
-            var fileTasks = files.ConvertAll(file=>GetTextInfoTask(file,wordCount));
-            // iterate thru files
-            // for each file
-            // read lines get words and insert in dictionary , if present increment count 
-            // return dictionary
-            // 
+            var fileTasks = files.ConvertAll(file=>GetTextInfoTask(file,wordCount));            
             await Task.WhenAll(fileTasks);
-            return wordCount;
+            return selectTop10 ? wordCount.OrderByDescending(x => x.Value).Take(10).ToList(): wordCount.OrderByDescending(x => x.Value).ToList();
         }
 
         private async static Task GetTextInfoTask(string filePath, ConcurrentDictionary<string, int> wordCount)
@@ -45,17 +40,12 @@ namespace async_file_processor
             {
                 var line = await streamReader.ReadLineAsync();
                 if (line == null) { return; }
-                var words = Regex.Split(line, @"\W+").Where(s => s != String.Empty).ToArray<string>();
+                var words = WordSplitRegex.Split(line).Where(s => s != String.Empty).ToArray<string>();
                 foreach (var word in words)
                 {
-                    wordCount.AddOrUpdate(word, 1, UpdateValueFactory);
+                    wordCount.AddOrUpdate(word.ToLowerInvariant(), 1,(_,count)=>++count);
                 }
             }
-        }
-
-        private static int UpdateValueFactory(string _, int count)
-        {
-            return ++count;
         }
     }
 }
